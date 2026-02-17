@@ -1,0 +1,26 @@
+ninja_required_version = 1.3
+cxx = c++
+
+cflags = -pthread -B /home/luceium/.conda/envs/casafresca/compiler_compat -fno-strict-overflow -Wsign-compare -DNDEBUG -O2 -Wall -fPIC -O2 -isystem /home/luceium/.conda/envs/casafresca/include -fPIC -O2 -isystem /home/luceium/.conda/envs/casafresca/include -fPIC -I/home/luceium/.conda/envs/casafresca/lib/python3.12/site-packages/torch/include -I/home/luceium/.conda/envs/casafresca/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/home/luceium/.conda/envs/casafresca/lib/python3.12/site-packages/torch/include/TH -I/home/luceium/.conda/envs/casafresca/lib/python3.12/site-packages/torch/include/THC -I/home/luceium/.conda/envs/casafresca/include/python3.12 -c
+post_cflags = -O3 -fdiagnostics-color=always -fopenmp -march=native -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=_C -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+cuda_dlink_post_cflags = 
+ldflags = 
+
+rule compile
+  command = $cxx -MMD -MF $out.d $cflags -c $in -o $out $post_cflags
+  depfile = $out.d
+  deps = gcc
+
+
+
+
+
+build /home/luceium/git/CasaVista/server/generate/img_3d/uv_unwrapper/build/temp.linux-x86_64-cpython-312/uv_unwrapper/csrc/bvh.o: compile /home/luceium/git/CasaVista/server/generate/img_3d/uv_unwrapper/uv_unwrapper/csrc/bvh.cpp
+build /home/luceium/git/CasaVista/server/generate/img_3d/uv_unwrapper/build/temp.linux-x86_64-cpython-312/uv_unwrapper/csrc/intersect.o: compile /home/luceium/git/CasaVista/server/generate/img_3d/uv_unwrapper/uv_unwrapper/csrc/intersect.cpp
+build /home/luceium/git/CasaVista/server/generate/img_3d/uv_unwrapper/build/temp.linux-x86_64-cpython-312/uv_unwrapper/csrc/unwrapper.o: compile /home/luceium/git/CasaVista/server/generate/img_3d/uv_unwrapper/uv_unwrapper/csrc/unwrapper.cpp
+
+
+
+
+
+
